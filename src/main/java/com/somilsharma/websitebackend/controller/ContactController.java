@@ -1,6 +1,7 @@
 package com.somilsharma.websitebackend.controller;
 
 import com.somilsharma.websitebackend.dto.ContactRequest;
+import com.somilsharma.websitebackend.dto.ContactResponse;
 import com.somilsharma.websitebackend.exception.UnauthorizedException;
 import com.somilsharma.websitebackend.model.ContactMessage;
 import com.somilsharma.websitebackend.service.ContactService;
@@ -26,9 +27,9 @@ public class ContactController {
     }
 
     @PostMapping("/contact")
-    public String submit(@Valid @RequestBody ContactRequest contactRequest) {
+    public ContactResponse submit(@Valid @RequestBody ContactRequest contactRequest) {
         ContactMessage saved = contactService.submit(contactRequest);
-        return "Thanks " + saved.getName() + ", your message id is " + saved.getId();
+        return new ContactResponse(saved.getId(), "received");
     }
 
 
