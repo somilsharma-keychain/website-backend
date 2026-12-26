@@ -5,12 +5,18 @@ import com.somilsharma.websitebackend.model.ContactMessage;
 import com.somilsharma.websitebackend.repository.ContactMessageRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ContactService {
     private final ContactMessageRepository repository;
 
     public ContactService(ContactMessageRepository repository) {
         this.repository = repository;
+    }
+
+    public List<ContactMessage> getAll() {
+        return repository.findAll();
     }
 
     public ContactMessage submit(ContactRequest contactRequest) {
