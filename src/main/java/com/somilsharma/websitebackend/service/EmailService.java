@@ -24,7 +24,7 @@ public class EmailService {
             String message
     ) {
         Map<String, Object> body = Map.of(
-            "from", "Website <hello@somil-sharma.com>",
+            "from", "Somil Sharma <hello@somil-sharma.com>",
             "to", List.of("iamsomilsharma@gmail.com"),
             "reply_to", email,
             "subject", "New message from " + name,
