@@ -35,7 +35,7 @@ public class ContactController {
 
     @GetMapping("/contact")
     public List<ContactMessage> getAll(@RequestHeader(value = "X-API-Key", required = false) String apiKey) {
-        if (!apiKey.equals(adminApiKey)) {
+        if (!adminApiKey.equals(apiKey)) {
             throw new UnauthorizedException();
         }
         return contactService.getAll();
