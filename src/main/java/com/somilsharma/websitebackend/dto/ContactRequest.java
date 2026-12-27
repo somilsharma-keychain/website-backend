@@ -5,7 +5,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record ContactRequest(
-        @NotBlank String name,
-        @NotBlank @Email String email,
-        @NotBlank @Size(max = 2000) String message) {
+        @NotBlank(message = "Name is required")
+        @Size(max = 100, message = "Name is too long")
+        String name,
+        @NotBlank(message = "Email is required")
+        @Email(message = "Enter a valid email")
+        @Size(max = 100, message = "Email is too long")
+        String email,
+        @NotBlank(message = "Message is required")
+        @Size(max = 2000, message = "Message is too long")
+        String message) {
 }
